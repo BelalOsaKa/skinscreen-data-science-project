@@ -1,0 +1,11 @@
+model,optimiser,mean CV bacc gain vs default,folds improved,Wilcoxon p (one-sided)
+RBF,Random search,0.1805,5,0.0312
+RBF,GA,0.1832,5,0.0312
+RBF,PSO,0.1903,5,0.0312
+RBF,GWO,0.1711,5,0.0312
+RBF,DE,0.1807,5,0.0312
+LVQ,Random search,0.1613,5,0.0312
+LVQ,GA,0.1355,5,0.0312
+LVQ,PSO,0.1708,5,0.0312
+LVQ,GWO,0.1633,5,0.0312
+LVQ,DE,0.1601,5,0.0312

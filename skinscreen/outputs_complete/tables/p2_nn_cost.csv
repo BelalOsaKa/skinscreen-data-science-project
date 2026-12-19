@@ -1,0 +1,19 @@
+model,fit time s,predict time ms,trainable parameters,test balanced accuracy,test F1 (macro),test ROC-AUC (OvR macro)
+"MLP classical (sklearn, Phase 1)",0.427,4.676,15942,0.5565,0.5615,0.9117
+MLP feedforward (PyTorch),1.524,0.506,15942,0.6819,0.6229,0.919
+Feedback MLP: Elman,1.478,1.521,24454,0.6668,0.6143,0.915
+Feedback MLP: Jordan,2.274,1.195,8838,0.6797,0.6367,0.9187
+RBF (default),0.029,0.562,1266,0.4754,0.417,0.792
+RBF (Random search-tuned),0.063,1.542,4353,0.648,0.5639,0.9053
+RBF (GA-tuned),0.143,1.248,4479,0.6686,0.5679,0.9011
+RBF (PSO-tuned),0.169,1.805,4479,0.6841,0.5922,0.9057
+RBF (GWO-tuned),0.168,1.984,4794,0.6539,0.5892,0.9036
+RBF (DE-tuned),0.188,1.59,3534,0.6679,0.5838,0.9072
+LVQ (default),0.58,0.27,672,0.4454,0.4558,0.7983
+LVQ (Random search-tuned),0.339,0.24,672,0.5944,0.5262,0.8463
+LVQ (GA-tuned),0.424,0.248,672,0.6141,0.502,0.8521
+LVQ (PSO-tuned),0.403,0.204,336,0.5974,0.5128,0.859
+LVQ (GWO-tuned),0.336,0.243,672,0.6023,0.5454,0.8492
+LVQ (DE-tuned),0.114,0.206,336,0.5995,0.5229,0.854
+"ANFIS (LDA-5 inputs, FCM rules)",1.11,0.927,552,0.6642,0.6176,0.9062
+Logistic Regression (Phase 1 best),0.256,0.425,342,0.6843,0.6377,0.9176
