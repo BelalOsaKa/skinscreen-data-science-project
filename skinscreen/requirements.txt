@@ -13,5 +13,5 @@ tabulate>=0.9
 xgboost>=2.0          # optional (adds an XGBoost model)
 jupyter               # optional (to run the notebook)
 # optional, only for --cnn:
-# torch>=2.1
+torch>=2.1            # Phase 2 MLP/Elman/Jordan/ANFIS (CPU build is enough)
 # torchvision>=0.16

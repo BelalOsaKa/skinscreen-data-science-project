@@ -1,4 +1,6 @@
-# SkinScreen — AID427 Project Phase 1
+# SkinScreen — AID427 Project (Phase 1 + Phase 2)
+
+Team: Nouran Ahmed (320230066), Belal Salah (320230057) — AID2
 
 Multimodal skin-lesion classification on **PAD-UFES-20** (smartphone images + patient clinical data),
 6 classes: ACK, BCC, MEL, NEV, SCC, SEK (plus a cancer vs non-cancer referral view).
@@ -90,3 +92,29 @@ non-metric MDS and the metaheuristic feature selection are the slowest steps.
 - The related-work numbers in `src/report.py` were checked against each paper (November 2026).
 - The metaheuristics are stochastic: Simulated Annealing can return a slightly different subset
   on another machine. The GA subset, the chosen model and every model metric reproduce exactly.
+
+## Phase 2 (clustering, neural models, metaheuristic HPO)
+
+Phase 2 lives in **`SkinScreen_Complete.ipynb`** (Sections 10–15). It reuses the Phase 1 pipeline
+(same patient-level split, same 56 GA-selected features) and writes its results to
+`outputs_complete/figures/p2_*.png` and `outputs_complete/tables/p2_*.csv`.
+
+| Cover-sheet item | Notebook section | Main outputs |
+|---|---|---|
+| Clustering: HAC (Ward/complete/average/single), K-means, fuzzy c-means (own, dimension-aware fuzzifier m*), SOM 12×12 (own), DBSCAN (k-distance knee) | 10 | `p2_clu_01…10`, `p2_clu_summary.csv` |
+| Non-linear reduction (Kernel PCA, SNE, t-SNE, UMAP, MDS, Isomap, LLE) and clustering before/after reduction | 5, 10.6 | `red_04_*`, `p2_clu_08_before_after_grid.png` |
+| MLP feedforward (PyTorch) and feedback (Elman, Jordan) vs classical MLP | 11, 13.1 | `p2_nn_01`, `p2_nn_02`, `p2_nn_cost.csv` |
+| RBF network (own: K-means centres, RMS widths, class-weighted ridge read-out) | 11.2 | `p2_nn_04` |
+| LVQ1 / LVQ2.1 (own, optional class-balanced sampling) | 11.3 | `p2_nn_04` |
+| ANFIS (first-order Takagi–Sugeno, LDA-5 inputs, 12 FCM rules, PyTorch) | 11.4 | `p2_nn_03` |
+| RBF and LVQ tuned with GA, PSO, GWO, DE vs random search (100 evaluations, 3 seeds, inner 3-fold patient-grouped CV) | 12 | `p2_hpo_01…03`, `p2_hpo_*.csv` |
+| 80/20 hold-out with all metrics, 5-fold CV, confusion matrices, ROC-AUC, over/under-fitting, Friedman + Wilcoxon | 13 | `eval_*_phase2`, `p2_eval_01…02`, `p2_eval_wilcoxon_vs_default.csv` |
+| Comparison with other studies | 14 | `p2_related_work_comparison.csv` |
+
+Main findings: tuning raises CV balanced accuracy from 0.499 to 0.670–0.689 (RBF) and from 0.458 to
+0.593–0.629 (LVQ), Wilcoxon p = 0.031 for every optimiser; the metaheuristics are not reliably better
+than random search on unseen patients; the PSO-tuned RBF (test BACC 0.684, AUC 0.906) matches the
+PyTorch MLPs and trains about 10× faster; logistic regression (CV 0.713) stays the best model.
+
+Run: open the notebook and run all cells (CPU only; PyTorch, UMAP and scikit-learn needed).
+`phase2_code.py` in the submission archive is a plain-Python export of the notebook’s code cells.
