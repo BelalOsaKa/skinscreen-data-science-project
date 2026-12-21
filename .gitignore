@@ -1,10 +1,30 @@
-venv/
-.venv/
+# Raw data (download instructions in data/README.md)
+data/pad-ufes-20/
+data/*.zip
+
+# Python
 __pycache__/
 *.py[cod]
+venv/
+.venv/
+
+# Jupyter
 .ipynb_checkpoints/
 
-skinscreen/data/pad-ufes-20/
-*.zip
+# OS
+.DS_Store
+Thumbs.db
 
-*.pdf
+# Archives and large model files
+*.zip
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.joblib
+*.h5
+*.onnx
+
+# Scratch
+*.log
+*.tmp

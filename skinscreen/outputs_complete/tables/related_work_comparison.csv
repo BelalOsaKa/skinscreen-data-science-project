@@ -1,8 +1,0 @@
-work,method,data,split,reported result,source
-"Pacheco & Krohling, Comput. Biol. Med. 2020",ResNet-50 + clinical data (concatenation),"images + metadata (earlier PAD version, 1,612 images)",5-fold CV,"accuracy 78.8%, balanced accuracy 75.0% (images only: BACC 64.9%)",https://arxiv.org/abs/1909.12912
-"Pacheco & Krohling (MetaBlock), as reported by de Lima & Krohling",EfficientNet-B4 + MetaBlock attention fusion,images + metadata,5-fold CV,"balanced accuracy 77.0% ± 1.6, AUC 0.944",https://arxiv.org/abs/2205.15442
-"de Lima & Krohling, arXiv 2022",PiT-S vision transformer + MetaBlock,images + metadata,5-fold CV,"balanced accuracy 80.0% ± 0.6, AUC 0.941",https://arxiv.org/abs/2205.15442
-"Yin et al., Front. Oncol. 2022",DenseNet-169 + MD-Net metadata fusion,images + metadata,3:1 split (patient grouping not stated),"accuracy 79.6%, balanced accuracy 81.4%, AUC 0.956",https://pmc.ncbi.nlm.nih.gov/articles/PMC9806866/
-"Tang et al., arXiv 2023 (JIF-MMFA)",EfficientNet + joint-individual fusion attention,images + metadata,stratified 5-fold CV,"balanced accuracy 79.8% ± 1.4 (images only, average of 5 CNNs: 67.0%)",https://arxiv.org/abs/2312.04189
-"Uliana & Krohling, arXiv 2025",Diffusion-model classifier,images only,not stated in abstract,"balanced accuracy 64.6% (6-class), 83.6% (cancer vs non-cancer)",https://arxiv.org/abs/2504.00026
-This project (Phase 1),"Logistic Regression on hand-crafted image + clinical features, Metaheuristic: GA feature selection",images + metadata,patient-level 80/20 hold-out,"accuracy 67.6%, balanced accuracy 68.4%, macro-F1 0.638, AUC 0.918",this repository
